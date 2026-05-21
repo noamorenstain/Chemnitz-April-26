@@ -1,0 +1,210 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.dash { padding: 1.5rem 0; }
+.header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 1.5rem; }
+.header-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.header-sub { font-size: 13px; color: var(--color-text-tertiary); margin-top: 3px; }
+.badge { font-size: 11px; color: var(--color-text-tertiary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 4px 10px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 1.5rem; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+.kpi-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.kpi-value { font-size: 26px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+.kpi-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 5px; }
+.main-grid { display: grid; grid-template-columns: 1fr 290px; gap: 12px; margin-bottom: 12px; }
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 18px 20px; }
+.card-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 14px; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 12px 0; }
+.rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.room-chip { border-radius: var(--border-radius-md); padding: 7px 8px; font-size: 11px; text-align: center; font-weight: 500; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.insight { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.insight:last-child { border-bottom: none; padding-bottom: 0; }
+.insight-icon { width: 28px; height: 28px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.insight-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.insight-desc { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.4; }
+</style>
+
+<div class="dash">
+
+  <div class="header">
+    <div>
+      <div class="header-title">Chemnitz</div>
+      <div class="header-sub">ניתוח אפריל 2026 · 4 חדרים פעילים (1, 5, 7, 8)</div>
+    </div>
+    <div class="badge">01.04 – 30.04 · 30 ימים</div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">סה"כ הכנסות</div>
+      <div class="kpi-value">€877</div>
+      <div class="kpi-sub">חדרים 1, 5, 7, 8 בלבד</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">ממוצע / יום</div>
+      <div class="kpi-value">€29</div>
+      <div class="kpi-sub">ממוצע יומי</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">תפוסה ממוצעת</div>
+      <div class="kpi-value">12%</div>
+      <div class="kpi-sub">מתוך 4 חדרים פעילים</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">יום שיא</div>
+      <div class="kpi-value">€227</div>
+      <div class="kpi-sub">10.04 — 3 חדרים תפוסים</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="card">
+      <div class="card-title">הכנסות לפי יום (€)</div>
+      <div style="position: relative; height: 240px;">
+        <canvas id="revChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">מבנה הנכס — 11 דירות</div>
+      <div class="rooms-grid">
+        <div class="room-chip" style="background:#E6F1FB; color:#185FA5;">1 ✓ פעיל</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">2 🔧</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">3 🔧</div>
+        <div class="room-chip" style="background:#FFF8E6; color:#8A6000;">4 עובד</div>
+        <div class="room-chip" style="background:#E6F1FB; color:#185FA5;">5 ✓ פעיל</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">6 🔧</div>
+        <div class="room-chip" style="background:#E6F1FB; color:#185FA5;">7 ✓ פעיל</div>
+        <div class="room-chip" style="background:#E6F1FB; color:#185FA5;">8 ✓ פעיל</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">9 🔧</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">10 🔧</div>
+        <div class="room-chip" style="background:var(--color-background-secondary); color:var(--color-text-tertiary);">11 🔧</div>
+      </div>
+      <hr class="divider">
+      <div class="card-title" style="margin-bottom:8px;">פלטפורמות</div>
+      <div style="position: relative; height: 100px;">
+        <canvas id="platChart"></canvas>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="legend-row"><span class="legend-dot" style="background:#185FA5;"></span>Booking.com<span style="margin-left:auto; font-weight:500; color:var(--color-text-primary);">100%</span></div>
+        <div style="font-size:11px; color:var(--color-text-tertiary); margin-top:4px;">8 הזמנות — כולן דרך Booking</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-grid">
+
+    <div class="card">
+      <div class="card-title">תפוסה לפי יום (מתוך 4 חדרים פעילים)</div>
+      <div style="position: relative; height: 185px;">
+        <canvas id="occChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">תובנות עיקריות</div>
+      <div class="insight">
+        <div class="insight-icon" style="background:#E6F1FB; color:#185FA5;">↑</div>
+        <div>
+          <div class="insight-title">שיא — 10.04 (€227)</div>
+          <div class="insight-desc">3 מתוך 4 חדרים תפוסים — 75% תפוסה ביום אחד</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon" style="background:#FAECE7; color:#993C1D;">!</div>
+        <div>
+          <div class="insight-title">19 ימים ריקים מתוך 30</div>
+          <div class="insight-desc">63% מהחודש ללא הכנסה — פוטנציאל שיפור גבוה</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon" style="background:#F1EFE8; color:#5F5E5A;">🔧</div>
+        <div>
+          <div class="insight-title">6 חדרים לא פעילים</div>
+          <div class="insight-desc">2, 3, 6, 9, 10, 11 — פוטנציאל להכפיל הכנסות כשיופעלו</div>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-icon" style="background:#E1F5EE; color:#0F6E56;">$</div>
+        <div>
+          <div class="insight-title">ממוצע €110 להזמנה</div>
+          <div class="insight-desc">8 הזמנות בחודש — תדירות נמוכה יחסית לנכס</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const days = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'];
+const rev  = [0, 0, 70.95, 63.90, 0, 0, 0, 0, 70.95, 227.43, 0, 0, 0, 0, 58.48, 0, 0, 70.95, 0, 0, 0, 0, 0, 63.68, 63.68, 0, 0, 0, 0, 0];
+const occ  = [0, 0, 1, 1, 0, 0, 0, 0, 1, 3, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0];
+
+const grid = 'rgba(128,128,128,0.08)';
+const tick = { color: 'rgba(128,128,128,0.6)', font: { size: 10 } };
+const maxRev = Math.max(...rev);
+
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: {
+    labels: days,
+    datasets: [{
+      data: rev,
+      backgroundColor: rev.map(v => v === maxRev ? '#185FA5' : v === 0 ? 'rgba(128,128,128,0.12)' : '#B5D4F4'),
+      borderRadius: 5,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' €' + c.raw.toFixed(2) } } },
+    scales: {
+      x: { grid: { display: false }, ticks: tick },
+      y: { beginAtZero: true, grid: { color: grid }, ticks: { ...tick, callback: v => '€' + v } }
+    }
+  }
+});
+
+new Chart(document.getElementById('platChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Booking.com'],
+    datasets: [{ data: [100], backgroundColor: ['#185FA5'], borderWidth: 0 }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '70%',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: () => ' Booking.com: 100%' } } }
+  }
+});
+
+new Chart(document.getElementById('occChart'), {
+  type: 'bar',
+  data: {
+    labels: days,
+    datasets: [
+      { label: 'תפוסים', data: occ, backgroundColor: '#185FA5', borderRadius: 4, borderSkipped: false },
+      { label: 'פנויים', data: occ.map(v => 4 - v), backgroundColor: 'rgba(128,128,128,0.08)', borderRadius: 4, borderSkipped: false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: tick },
+      y: { stacked: true, max: 4, beginAtZero: true, grid: { color: grid }, ticks: { ...tick, stepSize: 1 } }
+    }
+  }
+});
+</script>
